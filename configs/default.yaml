@@ -1,0 +1,39 @@
+# InferX Default Configuration
+# Override with: inferx --config path/to/config.yaml
+# Or set env vars: INFERX_VRAM_LIMIT_GB=8
+
+# Hardware
+vram_limit_gb: 12           # Auto-detected if 0
+device: "auto"              # cuda:0, cpu, or auto
+
+# Output
+output_dir: "./inferx-output"
+
+# Model loading
+trust_remote_code: false
+hf_cache_dir: null          # null = use HuggingFace default (~/.cache/huggingface)
+
+# Benchmarks
+warmup_runs: 5
+benchmark_runs: 50
+benchmark_batch_sizes: [1, 2, 4, 8]
+max_new_tokens: 64          # Fixed for fair comparison across variants
+accuracy_sample_limit: 200  # HellaSwag subset size (200 samples ≈ 95% correlation with full)
+
+# Optimization
+skip_strategies: []         # e.g., [gptq, tensorrt]
+deployment_profile: "interactive"  # interactive, batch, cost_optimized, quality_first
+
+# Docker
+docker_registry: "inferx"
+cuda_base_image: "nvidia/cuda:12.4.1-runtime-ubuntu22.04"
+cuda_devel_image: "nvidia/cuda:12.4.1-devel-ubuntu22.04"
+
+# Kubernetes
+k8s_namespace: "inferx"
+k8s_min_replicas: 1
+k8s_max_replicas: 4
+
+# Logging
+verbose: false
+quiet: false

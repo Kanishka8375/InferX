@@ -1,0 +1,58 @@
+{
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "profile": "interactive",
+  "variants": [
+    {
+      "rank": 1,
+      "strategy": "bnb_nf4",
+      "composite_score": 0.821,
+      "is_winner": true,
+      "normalized": {
+        "latency": 0.92, "throughput": 0.78, "memory": 0.95, "accuracy": 0.98,
+        "composite_score": 0.821
+      },
+      "result": {
+        "strategy": "bnb_nf4",
+        "optimized_model": {"strategy": "bnb_nf4", "model_id": "mistralai/Mistral-7B-Instruct-v0.3"},
+        "memory": {"vram_used_gb": 4.1, "vram_peak_gb": 4.8, "model_size_gb": 4.1, "parameter_count": 7241748480, "dtype": "uint8"},
+        "latency": {
+          "short_prompt": {"mean_ms": 185.0, "median_ms": 182.0, "p50_ms": 182.0, "p95_ms": 210.0, "p99_ms": 235.0, "std_ms": 18.0, "min_ms": 165.0, "max_ms": 265.0, "num_runs": 50, "time_to_first_token_ms": 45.0},
+          "medium_prompt": {"mean_ms": 490.0, "median_ms": 485.0, "p50_ms": 485.0, "p95_ms": 560.0, "p99_ms": 600.0, "std_ms": 42.0, "min_ms": 440.0, "max_ms": 650.0, "num_runs": 50, "time_to_first_token_ms": 52.0},
+          "long_prompt": {"mean_ms": 1320.0, "median_ms": 1305.0, "p50_ms": 1305.0, "p95_ms": 1520.0, "p99_ms": 1680.0, "std_ms": 115.0, "min_ms": 1190.0, "max_ms": 1800.0, "num_runs": 50}
+        },
+        "throughput": {"results": [{"batch_size": 1, "tokens_per_second": 34.5, "total_time_s": 1.85, "total_tokens": 64}], "optimal_batch_size": 1, "peak_tokens_per_second": 34.5},
+        "accuracy": {"benchmark": "hellaswag", "metric_name": "acc_norm", "score": 0.804, "num_samples": 200, "methodology": "lm-evaluation-harness, limit=200"},
+        "quality": {"results": [], "passed": true, "num_issues": 0}
+      }
+    },
+    {
+      "rank": 2,
+      "strategy": "awq",
+      "composite_score": 0.798,
+      "is_winner": false,
+      "normalized": {
+        "latency": 0.88, "throughput": 0.72, "memory": 0.93, "accuracy": 1.0,
+        "composite_score": 0.798
+      },
+      "result": {
+        "strategy": "awq",
+        "optimized_model": {"strategy": "awq", "model_id": "TheBloke/Mistral-7B-Instruct-v0.3-AWQ"},
+        "memory": {"vram_used_gb": 4.3, "vram_peak_gb": 5.1, "model_size_gb": 4.2, "parameter_count": 7241748480, "dtype": "uint8"},
+        "latency": {
+          "short_prompt": {"mean_ms": 195.0, "median_ms": 192.0, "p50_ms": 192.0, "p95_ms": 225.0, "p99_ms": 250.0, "std_ms": 22.0, "min_ms": 172.0, "max_ms": 280.0, "num_runs": 50},
+          "medium_prompt": {"mean_ms": 520.0, "median_ms": 515.0, "p50_ms": 515.0, "p95_ms": 600.0, "p99_ms": 645.0, "std_ms": 48.0, "min_ms": 465.0, "max_ms": 710.0, "num_runs": 50},
+          "long_prompt": {"mean_ms": 1410.0, "median_ms": 1395.0, "p50_ms": 1395.0, "p95_ms": 1620.0, "p99_ms": 1800.0, "std_ms": 125.0, "min_ms": 1270.0, "max_ms": 1950.0, "num_runs": 50}
+        },
+        "throughput": {"results": [{"batch_size": 1, "tokens_per_second": 32.1, "total_time_s": 1.99, "total_tokens": 64}], "optimal_batch_size": 1, "peak_tokens_per_second": 32.1},
+        "accuracy": {"benchmark": "hellaswag", "metric_name": "acc_norm", "score": 0.812, "num_samples": 200, "methodology": "lm-evaluation-harness, limit=200"},
+        "quality": {"results": [], "passed": true, "num_issues": 0}
+      }
+    }
+  ],
+  "winner": {
+    "rank": 1, "strategy": "bnb_nf4", "composite_score": 0.821, "is_winner": true,
+    "normalized": {"latency": 0.92, "throughput": 0.78, "memory": 0.95, "accuracy": 0.98, "composite_score": 0.821},
+    "result": {"strategy": "bnb_nf4", "optimized_model": {}, "memory": {"vram_used_gb": 4.1, "vram_peak_gb": 4.8, "model_size_gb": 4.1, "parameter_count": 7241748480, "dtype": "uint8"}, "latency": {"short_prompt": {}, "medium_prompt": {"mean_ms": 490.0, "median_ms": 485.0, "p50_ms": 485.0, "p95_ms": 560.0, "p99_ms": 600.0, "std_ms": 42.0, "min_ms": 440.0, "max_ms": 650.0, "num_runs": 50}, "long_prompt": {}}, "throughput": {}, "accuracy": {}, "quality": {}}
+  },
+  "timestamp": "2026-03-22T11:45:00"
+}

@@ -1,0 +1,162 @@
+# InferX Deployment Report
+## Model: `{{ model_id }}`
+
+**Generated:** {{ timestamp }}
+**Profile:** {{ profile }}
+**InferX Version:** 1.0.0
+
+---
+
+## Executive Summary
+
+{{ executive_summary }}
+
+**Winner:** `{{ winner_strategy }}` with composite score **{{ winner_score }}**
+(profile: *{{ profile }}*)
+
+{% if quality_warning %}
+⚠️ **Quality Warning:** One or more optimization variants showed output quality issues.
+Manual review recommended before production deployment.
+{% endif %}
+
+---
+
+## 1. Model Profile
+
+| Property | Value |
+|---|---|
+| Architecture | `{{ arch }}` |
+| Parameters | {{ param_count }} |
+| Base dtype | `{{ dtype }}` |
+| VRAM footprint (baseline) | {{ vram_gb }} GB |
+| Model size (disk) | {{ disk_size_gb }} GB |
+| Accuracy (baseline) | {{ baseline_accuracy }} ({{ accuracy_benchmark }}) |
+
+---
+
+## 2. Baseline Benchmarks
+
+| Metric | Short (32 tok) | Medium (128 tok) | Long (512 tok) |
+|---|---|---|---|
+| Latency p50 | {{ baseline.latency.short_prompt.p50_ms }} ms | {{ baseline.latency.medium_prompt.p50_ms }} ms | {{ baseline.latency.long_prompt.p50_ms }} ms |
+| Latency p95 | {{ baseline.latency.short_prompt.p95_ms }} ms | {{ baseline.latency.medium_prompt.p95_ms }} ms | {{ baseline.latency.long_prompt.p95_ms }} ms |
+| Latency p99 | {{ baseline.latency.short_prompt.p99_ms }} ms | {{ baseline.latency.medium_prompt.p99_ms }} ms | {{ baseline.latency.long_prompt.p99_ms }} ms |
+
+**Peak throughput:** {{ baseline.throughput.peak_tokens_per_second }} tok/s (batch_size={{ baseline.throughput.optimal_batch_size }})
+
+---
+
+## 3. Optimization Comparison Matrix
+
+| Rank | Strategy | VRAM (GB) | Latency p95 | Throughput | Accuracy | Score | Notes |
+|---|---|---|---|---|---|---|---|
+{% for v in variants %}
+| {{ v.rank }} | {% if v.is_winner %}**{{ v.strategy }}** 🏆{% else %}{{ v.strategy }}{% endif %} | {% if v.error %}—{% else %}{{ "%.2f"|format(v.result.memory.vram_peak_gb) }}{% endif %} | {% if v.error %}FAILED{% else %}{{ "%.1f"|format(v.result.latency.medium_prompt.p95_ms) }} ms{% endif %} | {% if v.error %}—{% else %}{{ "%.1f"|format(v.result.throughput.peak_tokens_per_second) }} tok/s{% endif %} | {% if v.error %}—{% else %}{{ "%.3f"|format(v.result.accuracy.score) }}{% if not v.result.quality.passed %} ⚠️{% endif %}{% endif %} | {{ "%.3f"|format(v.composite_score) }} | {% if v.error %}❌ {{ v.result.error[:50] }}{% elif not v.result.quality.passed %}Quality warning{% else %}✅{% endif %} |
+{% endfor %}
+
+### Winner Analysis
+
+**{{ winner_strategy }}** was selected for the following reasons:
+{{ winner_analysis }}
+
+---
+
+## 4. Deployment Architecture
+
+```mermaid
+graph TB
+    Client["Client<br/>(REST API)"] --> LB["Load Balancer<br/>/Ingress"]
+    LB --> Pod1["InferX Pod<br/>FastAPI Server<br/>Strategy: {{ winner_strategy }}"]
+    LB --> Pod2["InferX Pod<br/>(HPA auto-scaled)"]
+    Pod1 --> GPU["NVIDIA GPU<br/>{{ vram_gb }}GB VRAM"]
+    Pod1 --> Prometheus["Prometheus<br/>:9090"]
+    Prometheus --> Grafana["Grafana<br/>:3000"]
+    Pod1 --> |"/health /ready"| HPA["HPA<br/>(1-4 replicas)"]
+```
+
+---
+
+## 5. Generated Files
+
+```
+{{ output_dir }}/
+├── baseline_report.json
+├── comparison_matrix.json
+├── docker/
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   └── server/
+│       ├── app.py
+│       ├── middleware.py
+│       └── schemas.py
+├── k8s/
+│   ├── deployment.yaml
+│   ├── service.yaml
+│   ├── hpa.yaml
+│   ├── configmap.yaml
+│   └── pdb.yaml
+└── monitoring/
+    ├── prometheus.yml
+    ├── grafana-dashboard.json
+    └── grafana-datasource.yml
+```
+
+---
+
+## 6. Estimated Cloud Cost
+
+*Pricing as of {{ pricing_date }}. {{ pricing_disclaimer }}*
+
+| Provider | Instance | GPU | VRAM | $/hour | $/month (1 replica) |
+|---|---|---|---|---|---|
+{% for inst in cost_instances %}
+| {{ inst.provider }} | `{{ inst.instance_type }}` | {{ inst.gpu }} | {{ inst.vram_gb }}GB | ${{ inst.hourly_usd }} | ${{ inst.monthly_usd }} |
+{% endfor %}
+
+**Recommended:** `{{ cheapest_instance }}` at **${{ cheapest_monthly }}/month**
+
+---
+
+## 7. Quick Start
+
+### Docker Compose (recommended for local/dev)
+
+```bash
+# 1. Copy your optimized model to ./model/
+cp -r {{ output_dir }}/{{ winner_strategy }}/* ./model/
+
+# 2. Launch the full stack
+cd {{ output_dir }}/docker
+docker compose up -d
+
+# 3. Test inference
+curl -X POST http://localhost:8080/predict \
+  -H "Content-Type: application/json" \
+  -d '{"prompt": "Explain machine learning in one paragraph:", "max_new_tokens": 200}'
+
+# 4. Open monitoring
+open http://localhost:3000  # Grafana (admin/inferx)
+```
+
+### Kubernetes (production)
+
+```bash
+# Apply manifests
+kubectl apply -f {{ output_dir }}/k8s/
+
+# Check rollout
+kubectl rollout status deployment/inferx-{{ winner_strategy }} -n {{ namespace }}
+
+# Port-forward for local access
+kubectl port-forward svc/inferx-{{ winner_strategy }} 8080:80 -n {{ namespace }}
+```
+
+---
+
+## 8. Recommendations
+
+{{ recommendations }}
+
+---
+
+*Generated by [InferX](https://github.com/Kanishka8375/InferX) v1.0.0 — Autonomous Model Optimization & Deployment Engine*

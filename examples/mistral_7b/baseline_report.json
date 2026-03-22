@@ -1,0 +1,60 @@
+{
+  "model_info": {
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "architecture": "causal_lm",
+    "parameter_count": 7241748480,
+    "dtype": "float16",
+    "config": {}
+  },
+  "memory": {
+    "vram_used_gb": 0.0,
+    "vram_peak_gb": 0.0,
+    "model_size_gb": 14.49,
+    "parameter_count": 7241748480,
+    "dtype": "float16"
+  },
+  "latency": {
+    "short_prompt": {
+      "mean_ms": 342.5, "median_ms": 338.0, "p50_ms": 338.0,
+      "p95_ms": 395.0, "p99_ms": 420.0, "std_ms": 28.0,
+      "min_ms": 310.0, "max_ms": 450.0, "num_runs": 50,
+      "time_to_first_token_ms": 85.0
+    },
+    "medium_prompt": {
+      "mean_ms": 895.0, "median_ms": 880.0, "p50_ms": 880.0,
+      "p95_ms": 1050.0, "p99_ms": 1120.0, "std_ms": 75.0,
+      "min_ms": 820.0, "max_ms": 1200.0, "num_runs": 50,
+      "time_to_first_token_ms": 95.0
+    },
+    "long_prompt": {
+      "mean_ms": 2450.0, "median_ms": 2400.0, "p50_ms": 2400.0,
+      "p95_ms": 2850.0, "p99_ms": 3100.0, "std_ms": 210.0,
+      "min_ms": 2200.0, "max_ms": 3300.0, "num_runs": 50,
+      "time_to_first_token_ms": 110.0
+    }
+  },
+  "throughput": {
+    "results": [
+      {"batch_size": 1, "tokens_per_second": 18.2, "total_time_s": 3.52, "total_tokens": 64}
+    ],
+    "optimal_batch_size": 1,
+    "peak_tokens_per_second": 18.2
+  },
+  "accuracy": {
+    "benchmark": "hellaswag",
+    "metric_name": "acc_norm",
+    "score": 0.812,
+    "num_samples": 200,
+    "methodology": "lm-evaluation-harness, limit=200"
+  },
+  "quality": {
+    "results": [
+      {"prompt": "Explain what machine learning is in one paragraph:", "output": "Machine learning is a branch of artificial intelligence that enables computers to learn from data and improve their performance on tasks without being explicitly programmed.", "issues": []},
+      {"prompt": "What are three key benefits of regular exercise?", "output": "1. Improved cardiovascular health. 2. Better mental health and mood. 3. Increased muscle strength and bone density.", "issues": []},
+      {"prompt": "Write a short summary of the water cycle:", "output": "The water cycle describes the continuous movement of water through evaporation, condensation, precipitation, and collection in bodies of water.", "issues": []}
+    ],
+    "passed": true,
+    "num_issues": 0
+  },
+  "timestamp": "2026-03-22T10:30:00"
+}

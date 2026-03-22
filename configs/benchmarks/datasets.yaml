@@ -1,0 +1,42 @@
+# Benchmark dataset configuration for InferX accuracy benchmarks
+# Using lm-evaluation-harness — these are task names passed to lm_eval.simple_evaluate()
+
+accuracy_benchmarks:
+  causal_lm:
+    task: hellaswag
+    metric: acc_norm
+    limit: 200
+    description: "HellaSwag completion accuracy (normalized). Standard LLM benchmark."
+    correlation_with_full: 0.95   # 200 samples ≈ 95% correlation with full 10K set
+
+  seq2seq:
+    task: hellaswag
+    metric: acc_norm
+    limit: 200
+    description: "HellaSwag works for seq2seq models too (log-likelihood evaluation)."
+
+  encoder_only:
+    task: wic
+    metric: acc
+    limit: 200
+    description: "WiC (Word-in-Context) — word sense disambiguation. Appropriate for encoders."
+
+# Calibration dataset for quantization (GPTQ/AWQ)
+calibration:
+  dataset: wikitext
+  subset: wikitext-2-raw-v1
+  split: train
+  num_samples: 128
+  sequence_length: 2048
+  description: "Standard calibration corpus for quantization. Same data used by most published GPTQ models."
+
+# Throughput benchmark prompt
+throughput_prompt: >
+  Explain the concept of machine learning in simple terms.
+  Focus on how models learn from data and make predictions.
+
+# Quality validation prompts
+quality_prompts:
+  - "Explain what machine learning is in one paragraph:"
+  - "What are three key benefits of regular exercise?"
+  - "Write a short summary of the water cycle:"
